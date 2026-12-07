@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de prompts para docentes · JersonTic</title>
+<meta name="description" content="Prompts listos para copiar: planifica, crea materiales, adapta y evalúa con IA. Por JersonTic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#020524; --bg2:#06103a; --card:#0b1a4a; --card2:#0f2560;
+    --cyan:#01e5f0; --cyan-soft:rgba(1,229,240,.14); --gold:#efbd0b; --green:#34d399;
+    --text:#eef4ff; --muted:#a9b8d8; --line:rgba(1,229,240,.28); --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--text);
+    background:radial-gradient(1200px 600px at 80% -10%,#00607b55,transparent 60%),
+               radial-gradient(900px 500px at -10% 20%,#0496be22,transparent 60%),var(--bg);
+    line-height:1.55;font-size:17px}
+  a{color:var(--cyan)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:36px 0 18px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:"Exo 2",sans-serif;font-weight:800;letter-spacing:.5px}
+  .brand img{width:44px;height:44px;object-fit:contain}
+  .brand .logo-dot{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#0496be);
+    display:grid;place-items:center;color:#021;font-size:18px}
+  .brand span{font-size:20px}
+  h1{font-family:"Exo 2",sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1;margin:22px 0 10px}
+  h1 em{font-style:normal;color:var(--cyan)}
+  .lead{color:var(--muted);max-width:720px;margin:0}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px;padding:0;list-style:none}
+  .steps li{background:var(--cyan-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+  .steps b{color:var(--cyan);font-family:"Exo 2",sans-serif;display:block;font-size:13px;letter-spacing:.6px}
+  mark{background:rgba(239,189,11,.18);color:var(--gold);border-radius:4px;padding:0 3px;font-weight:700}
+
+  .toolbar{position:sticky;top:0;z-index:10;background:rgba(2,5,36,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:12px 0;margin-top:14px}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);
+    border-radius:12px;padding:0 12px}
+  .search input{flex:1;background:none;border:0;color:var(--text);font:inherit;padding:11px 0;outline:none}
+  .search input::placeholder{color:var(--muted)}
+  select,.toggle{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:12px;
+    font:inherit;font-size:15px;padding:10px 12px}
+  .toggle{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+  .switch{width:42px;height:24px;border-radius:99px;background:#33406b;position:relative;transition:.2s;flex:none}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+  .toggle[aria-pressed="true"]{border-color:var(--gold)}
+  .toggle[aria-pressed="true"] .switch{background:var(--gold)}
+  .toggle[aria-pressed="true"] .switch::after{left:21px}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+  .chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;
+    padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+  .chip.on,.chip:hover{background:var(--cyan-soft);color:var(--text);border-color:var(--cyan)}
+
+  main{padding:10px 0 60px}
+  section.sec{margin-top:34px;scroll-margin-top:150px}
+  .sec h2{font-family:"Exo 2",sans-serif;font-size:24px;margin:0 0 4px}
+  .sec .desc{color:var(--muted);margin:0 0 16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:16px}
+  .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;display:flex;flex-direction:column;gap:10px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;font-weight:700;letter-spacing:.3px;border-radius:99px;padding:3px 10px;background:#1a2b63;color:var(--muted)}
+  .tag.step{background:var(--cyan-soft);color:var(--cyan)}
+  .tag.mg{background:rgba(239,189,11,.15);color:var(--gold)}
+  .tag.pay{background:rgba(239,189,11,.2);color:var(--gold)}
+  .tag.free{background:rgba(52,211,153,.14);color:var(--green)}
+  .card h3{margin:0;font-size:19px;font-family:"Exo 2",sans-serif}
+  .when{margin:0;color:var(--muted);font-size:15px}
+  .prompt{background:#030a2a;border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:15.5px;
+    white-space:pre-wrap;word-wrap:break-word}
+  .prompt .mglabel{display:block;font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.5px;margin-bottom:6px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .copy{background:var(--cyan);color:#021226;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:800;
+    cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+  .copy:hover{filter:brightness(1.08)}
+  .copy.ok{background:var(--green)}
+  .copy:focus-visible,.chip:focus-visible,.toggle:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .tool{font-size:13px;color:var(--muted)}
+  details.check{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.3);border-radius:12px;padding:10px 12px;font-size:15px}
+  details.check summary{cursor:pointer;font-weight:700;color:var(--green)}
+  details.check p{margin:8px 0 0}
+  .empty{text-align:center;color:var(--muted);padding:40px 0}
+  .note{margin-top:40px;padding:16px;border-radius:var(--radius);border:1px solid rgba(239,189,11,.4);background:rgba(239,189,11,.07);font-size:15px}
+  footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .status{font-size:12px;color:var(--muted);margin-top:6px}
+  @media (max-width:760px){
+    body{font-size:16px}
+    .steps{grid-template-columns:1fr 1fr}
+    .toolbar{position:static}
+  }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand" id="brand"><div class="logo-dot">J</div><span>JersonTic</span></div>
+  <h1>Banco de prompts <em>para docentes</em></h1>
+  <p class="lead">Prompts listos para planificar, crear materiales, adaptar y evaluar. Elige el que necesitas, cópialo y complétalo con tu realidad.</p>
+  <ol class="steps">
+    <li><b>1 · ELIGE</b>El momento de tu semana.</li>
+    <li><b>2 · COPIA</b>Con el botón «Copiar».</li>
+    <li><b>3 · COMPLETA</b>Cambia lo que está entre <mark>[corchetes]</mark>.</li>
+    <li><b>4 · REVISA</b>Con el ✅ de cada prompt.</li>
+  </ol>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="tools">
+      <label class="search" aria-label="Buscar prompts">🔎
+        <input id="q" type="search" placeholder="Busca: sesión, ficha, rúbrica, multigrado…">
+      </label>
+      <select id="nivel" aria-label="Nivel">
+        <option value="">Primaria y secundaria</option>
+        <option value="Primaria">Solo primaria</option>
+        <option value="Secundaria">Solo secundaria</option>
+      </select>
+      <button class="toggle" id="mg" aria-pressed="false" type="button"><span class="switch"></span>Tengo un aula multigrado</button>
+    </div>
+    <nav class="chips" id="chips" aria-label="Secciones"></nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="list"><p class="empty">Cargando prompts…</p></div>
+  <div class="note"><b>Cuida tus datos:</b> nunca pegues nombres completos, DNI, notas con nombres ni fotos de tus estudiantes. En vez de «Juan Pérez», escribe «Estudiante A».</div>
+  <p class="status" id="status"></p>
+</main>
+
+<footer>
+  <div class="wrap">Hecho por <b>JersonTic</b> · Tecnología para todos. Parte del Kit para docentes 2027.</div>
+</footer>
+
+<script>
+/* ============ CONFIGURACIÓN ============
+   Pega aquí los enlaces CSV de tu Google Sheets publicada
+   (Archivo → Compartir → Publicar en la web → hoja → CSV).
+   Los prompts NO están en este archivo: se leen de la hoja. */
+const CONFIG = {
+  promptsCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vREduOIDCusUoxoWzOKxPIgrNu1J45cNVz2wgpVx4GB4AI-6UST2XEQqudEkhBJIN-z5pBdIrCH8r1n/pub?gid=1122322124&single=true&output=csv",
+  seccionesCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vREduOIDCusUoxoWzOKxPIgrNu1J45cNVz2wgpVx4GB4AI-6UST2XEQqudEkhBJIN-z5pBdIrCH8r1n/pub?gid=737068754&single=true&output=csv",
+  logoUrl: ""            // opcional: enlace a la imagen de tu logo o de Jertic
+};
+
+const FALLBACK = {"prompts": [], "secciones": [{"seccion_id": "PLAN", "orden": "1", "nombre": "Planifica tu semana", "descripcion": "De la unidad a la sesión, la ficha y la evaluación, paso a paso.", "activo": "Sí"}, {"seccion_id": "REF", "orden": "2", "nombre": "Materiales de refuerzo", "descripcion": "Lecturas, problemas, juegos y repasos cercanos a tus estudiantes.", "activo": "Sí"}, {"seccion_id": "ADA", "orden": "3", "nombre": "Adapta para cada estudiante", "descripcion": "Para quien va más lento y para quien termina rápido.", "activo": "Sí"}, {"seccion_id": "EVA", "orden": "4", "nombre": "Evalúa y retroalimenta", "descripcion": "Rúbricas, retroalimentación y análisis de resultados.", "activo": "Sí"}, {"seccion_id": "LEN", "orden": "5", "nombre": "Lengua originaria", "descripcion": "Prepara en español y valida con la comunidad.", "activo": "Sí"}, {"seccion_id": "DOC", "orden": "6", "nombre": "Comunicados y documentos", "descripcion": "Familias, informes, oficios y actas.", "activo": "Sí"}, {"seccion_id": "WEB", "orden": "7", "nombre": "Páginas web con Canva", "descripcion": "Páginas y juegos interactivos para reforzar tus sesiones.", "activo": "Sí"}, {"seccion_id": "RES", "orden": "8", "nombre": "Rescate: cuando la respuesta no sirve", "descripcion": "Frases para corregir una respuesta general, inventada o desordenada.", "activo": "Sí"}]};
+
+/* ============ Utilidades ============ */
+function parseCSV(text){
+  const rows=[]; let row=[], f="", q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; }
+      else f+=c;
+    }else{
+      if(c==='"') q=true;
+      else if(c===','){row.push(f);f="";}
+      else if(c==='\n'){row.push(f);rows.push(row);row=[];f="";}
+      else if(c==='\r'){}
+      else f+=c;
+    }
+  }
+  if(f!==""||row.length){row.push(f);rows.push(row);}
+  const head=(rows.shift()||[]).map(h=>h.trim().toLowerCase());
+  return rows.filter(r=>r.some(x=>x.trim()!=="")).map(r=>{
+    const o={}; head.forEach((h,i)=>o[h]=(r[i]||"").trim()); return o;
+  });
+}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hl=s=>esc(s).replace(/\[([^\]]+)\]/g,"<mark>[$1]</mark>");
+const yes=v=>/^(s[ií]|si|true|1|x)$/i.test(String(v||"").trim());
+const num=v=>{const n=parseFloat(v);return isNaN(n)?999:n;};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+async function getCSV(url){
+  const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now());
+  if(!r.ok) throw new Error(r.status);
+  return parseCSV(await r.text());
+}
+
+/* ============ Estado ============ */
+let PROMPTS=[], SECS=[], chainSize={};
+const state={q:"",nivel:"",mg:store.get("jt_mg")==="1",sec:""};
+
+async function load(){
+  const st=document.getElementById("status");
+  try{
+    if(!CONFIG.promptsCsv) throw new Error("sin conexión configurada");
+    const [p,s]=await Promise.all([getCSV(CONFIG.promptsCsv), CONFIG.seccionesCsv?getCSV(CONFIG.seccionesCsv):Promise.resolve(FALLBACK.secciones)]);
+    PROMPTS=p; SECS=s; st.textContent="";
+  }catch(e){
+    PROMPTS=[]; SECS=FALLBACK.secciones;
+    document.getElementById("list").innerHTML='<p class="empty">No se pudieron cargar los prompts. Revisa tu conexión a internet y vuelve a cargar la página.</p>';
+    renderChips(); return;
+  }
+  PROMPTS=PROMPTS.filter(p=>p.id&&yes(p.activo));
+  SECS=SECS.filter(s=>s.seccion_id&&(s.activo===undefined||s.activo===""||yes(s.activo))).sort((a,b)=>num(a.orden)-num(b.orden));
+  chainSize={};
+  PROMPTS.forEach(p=>{ if(p.cadena&&p.paso){chainSize[p.cadena]=Math.max(chainSize[p.cadena]||0,num(p.paso));} });
+  if(CONFIG.logoUrl){document.getElementById("brand").innerHTML=`<img src="${esc(CONFIG.logoUrl)}" alt=""><span>JersonTic</span>`;}
+  renderChips(); render();
+}
+
+function renderChips(){
+  const el=document.getElementById("chips");
+  el.innerHTML=`<button class="chip ${state.sec?"":"on"}" data-sec="">Todo</button>`+
+    SECS.map(s=>`<button class="chip ${state.sec===s.seccion_id?"on":""}" data-sec="${esc(s.seccion_id)}">${esc(s.nombre)}</button>`).join("");
+}
+
+function matches(p){
+  if(state.nivel && p.nivel && p.nivel!=="Ambos" && p.nivel!==state.nivel) return false;
+  if(state.sec && p.seccion_id!==state.sec) return false;
+  if(state.q){
+    const hay=[p.titulo,p.cuando_usarlo,p.prompt,p.prompt_multigrado,p.etiquetas,p.cadena].join(" ").toLowerCase()
+      .normalize("NFD").replace(/[̀-ͯ]/g,"");
+    const q=state.q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+    if(!q.split(/\s+/).every(w=>hay.includes(w))) return false;
+  }
+  return true;
+}
+
+function card(p){
+  const useMg=state.mg && p.prompt_multigrado;
+  const text=useMg?p.prompt_multigrado:p.prompt;
+  const tags=[];
+  if(p.cadena&&p.paso) tags.push(`<span class="tag step">Paso ${esc(p.paso)} de ${chainSize[p.cadena]} · ${esc(p.cadena)}</span>`);
+  if(p.prompt_multigrado) tags.push(`<span class="tag mg">Multigrado disponible</span>`);
+  if(/^pago$/i.test(p.version)) tags.push(`<span class="tag pay">Requiere versión de pago</span>`);
+  else if(/^gratis$/i.test(p.version)) tags.push(`<span class="tag free">Funciona en versión gratis</span>`);
+  return `<article class="card" id="${esc(p.id)}">
+    ${tags.length?`<div class="meta">${tags.join("")}</div>`:""}
+    <h3>${esc(p.titulo)}</h3>
+    ${p.cuando_usarlo?`<p class="when">${esc(p.cuando_usarlo)}</p>`:""}
+    <div class="prompt">${useMg?'<span class="mglabel">VERSIÓN MULTIGRADO</span>':""}${hl(text)}</div>
+    <div class="row">
+      <button class="copy" data-id="${esc(p.id)}" type="button">📋 Copiar</button>
+      ${p.herramienta?`<span class="tool">Úsalo en: ${esc(p.herramienta)}</span>`:""}
+    </div>
+    ${p.como_revisarlo?`<details class="check"><summary>✅ Cómo revisarlo</summary><p>${esc(p.como_revisarlo)}</p></details>`:""}
+  </article>`;
+}
+
+function render(){
+  const list=document.getElementById("list");
+  const items=PROMPTS.filter(matches);
+  if(!items.length){list.innerHTML=`<p class="empty">No encontramos prompts con esa búsqueda. Prueba con otra palabra.</p>`;return;}
+  const bySec={};
+  items.forEach(p=>(bySec[p.seccion_id]=bySec[p.seccion_id]||[]).push(p));
+  const known=SECS.map(s=>s.seccion_id);
+  const order=[...known, ...Object.keys(bySec).filter(k=>!known.includes(k))];
+  list.innerHTML=order.filter(k=>bySec[k]).map(k=>{
+    const s=SECS.find(x=>x.seccion_id===k)||{nombre:k,descripcion:""};
+    const ps=bySec[k].sort((a,b)=>num(a.orden)-num(b.orden));
+    return `<section class="sec" id="sec-${esc(k)}"><h2>${esc(s.nombre)}</h2>${s.descripcion?`<p class="desc">${esc(s.descripcion)}</p>`:""}
+      <div class="grid">${ps.map(card).join("")}</div></section>`;
+  }).join("");
+}
+
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(e){
+    const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); let ok=false;
+    try{ok=document.execCommand("copy");}catch(_){}
+    ta.remove(); return ok;
+  }
+}
+
+/* ============ Eventos ============ */
+document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value.trim();render();});
+document.getElementById("nivel").addEventListener("change",e=>{state.nivel=e.target.value;render();});
+const mgBtn=document.getElementById("mg");
+mgBtn.setAttribute("aria-pressed",state.mg);
+mgBtn.addEventListener("click",()=>{state.mg=!state.mg;store.set("jt_mg",state.mg?"1":"0");mgBtn.setAttribute("aria-pressed",state.mg);render();});
+document.getElementById("chips").addEventListener("click",e=>{
+  const b=e.target.closest(".chip"); if(!b) return;
+  state.sec=b.dataset.sec; renderChips(); render();
+  window.scrollTo({top:document.getElementById("list").offsetTop-160,behavior:"smooth"});
+});
+document.getElementById("list").addEventListener("click",async e=>{
+  const b=e.target.closest(".copy"); if(!b) return;
+  const p=PROMPTS.find(x=>x.id===b.dataset.id); if(!p) return;
+  const t=(state.mg&&p.prompt_multigrado)?p.prompt_multigrado:p.prompt;
+  const ok=await copyText(t);
+  b.textContent=ok?"✔ ¡Copiado!":"Selecciona y copia manualmente";
+  b.classList.toggle("ok",ok);
+  setTimeout(()=>{b.textContent="📋 Copiar";b.classList.remove("ok");},2200);
+});
+load();
+</script>
+</body>
+</html>
